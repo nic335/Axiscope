@@ -85,7 +85,7 @@ $(document).ready(function() {
 
     function sendLedValue(value) {
         const pwm = (value / 100).toFixed(3);
-        $.get(printerUrl(printerIp, '/printer/gcode/script?script=' +
+        $.post(printerUrl(printerIp, '/printer/gcode/script?script=' +
             encodeURIComponent('AXISCOPE_SET_LED VALUE=' + pwm)))
             .fail(function() {
                 console.error('Failed to set LED brightness');
