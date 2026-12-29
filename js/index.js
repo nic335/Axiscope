@@ -409,7 +409,7 @@ $(document).ready(function() {
     $('#set-endstop-position').on('click', function() {
         const url = printerUrl(printerIp, '/printer/gcode/script?script=' + encodeURIComponent('AXISCOPE_SET_ENDSTOP_POSITION CURRENT=1'));
         
-        $.post(url
+        $.post(url)
             .done(function() {
                 console.log('Set endstop position to current location');
                 // Show success feedback
@@ -785,7 +785,7 @@ function initializePositionBars() {
 $(document).on("click", "button", function(e) {
     if ($(this).data("url")) {
         const url = $(this).data("url");
-        $.get(url, function(data){
+        $.post(url, function(data){
             // TODO check if it worked
         });
     } else if ($(this).data("axis")){
@@ -805,7 +805,7 @@ $(document).on("click", "button", function(e) {
         $("#captured-z").find(">:first-child").text(z_pos);
     } else if ($(this).is("#toolchange")) {
         const url = toolChangeURL($(this).data("tool"));
-        $.get(url, function(data){});
+        $.post(url, function(data){});
     }
 });
 
