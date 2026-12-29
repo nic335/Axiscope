@@ -349,7 +349,7 @@ function executeMacro(index) {
     
     const url = printerUrl(printerIp, `/printer/gcode/script?script=${encodeURIComponent(macro.command)}`);
     
-    $.get(url)
+    $.post(url)
         .done(function() {
             console.log(`Executed macro: ${macro.name}`);
         })
@@ -409,7 +409,7 @@ $(document).ready(function() {
     $('#set-endstop-position').on('click', function() {
         const url = printerUrl(printerIp, '/printer/gcode/script?script=' + encodeURIComponent('AXISCOPE_SET_ENDSTOP_POSITION CURRENT=1'));
         
-        $.get(url)
+        $.post(url
             .done(function() {
                 console.log('Set endstop position to current location');
                 // Show success feedback
