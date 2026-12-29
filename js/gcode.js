@@ -1,9 +1,8 @@
-
 function sendGcode() {
   var url = printerUrl(printerIp, "/printer/gcode/script?script=" + $("#gcode-input").val())
   $("#gcode-input").val("");
 
-  $.get(url, function(data){
+  $.post(url, function(data){
   });
 }
 

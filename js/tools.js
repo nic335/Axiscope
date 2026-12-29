@@ -329,7 +329,7 @@ function calibrateButton(isEnabled = false) {
 
 function calibrateAllTools() {
   const url = printerUrl(printerIp, "/printer/gcode/script?script=CALIBRATE_ALL_Z_OFFSETS");
-  $.get(url)
+  $.post(url)
     .done(function() {
       console.log("Started Z-offset calibration");
     })
